@@ -1,152 +1,170 @@
-import { CountdownTimer } from "./components/countdown-timer";
-import { TournamentStructure } from "./components/tournament-structure";
-import { MatchSchedule } from "./components/match-schedule";
-import { CourtAllocation } from "./components/court-allocation";
-import { TeamsShowcase } from "./components/teams-showcase";
-import { RulesModal } from "./components/rules-modal";
-import { Calendar, MapPin } from "lucide-react";
-import { useState } from "react";
+import {
+  Calendar, MapPin, Utensils, Feather, Gift, Trophy, FileText, Users, Swords,
+  Clock, ShieldCheck, Download, Medal,
+} from "lucide-react";
+import { Countdown } from "./components/Countdown";
+import { Teams } from "./components/Teams";
+import { teams } from "./data/teams";
+
+// Sunday, 6 December 2026 (CET = UTC+1). Start time not announced; 09:00 placeholder.
+const tournamentDate = new Date("2026-12-06T09:00:00+01:00");
+const RULEBOOK = "/rulebook/rulebook.pdf";
+const MAP = "https://www.google.com/maps/search/?api=1&query=Marie-Curie-Schule+Graf-von-Stauffenberg-Allee+55+60438+Frankfurt";
+
+const perks = [
+  { icon: Utensils, title: "Lunch", text: "Lunch for every player" },
+  { icon: Feather, title: "Goose Feather Shuttles", text: "Provided by us for all matches" },
+  { icon: Gift, title: "Money Vouchers", text: "For the champions and runners-up" },
+  { icon: Trophy, title: "Trophies & Medals", text: "For the winners and runners-up" },
+];
+
+const stages = [
+  { stage: "Group Stage", set: "10 min", pts: "15 pts", shuttles: "2" },
+  { stage: "Quarter-Finals", set: "15 min", pts: "21 pts", shuttles: "3" },
+  { stage: "Semi-Finals", set: "15 min", pts: "21 pts", shuttles: "3" },
+  { stage: "Third-Place Playoff", set: "15 min", pts: "21 pts", shuttles: "3" },
+  { stage: "Final", set: "15 min", pts: "21 pts", shuttles: "3" },
+];
+
+const groups: Record<string, string[]> = {
+  A: ["SmashX", "Frankfurt Bengal Smashers", "Shuttle Renegades", "NRW Strikers", "MBSTU Smashers"],
+  B: ["Eagles", "Smash Titans", "Shadow Strikers", "BD Sportings Darmstadt", "BD Tigers"],
+  C: ["Frankfurt Badminton Legends", "Giessen Strikers", "Team Karlsruhe", "T&F Smashers", "Shuttel Rokers"],
+  D: ["Team Injured", "OneMi", "Vikings am Main", "Northern Shuttler", "Blitz"],
+};
+const cityOf = (n: string) => teams.find((t) => t.name === n)?.city ?? "";
+const quarters = [
+  ["QF 1", "A1 vs C2"], ["QF 2", "A2 vs C1"], ["QF 3", "B1 vs D2"], ["QF 4", "B2 vs D1"],
+];
+const semis = [["SF 1", "Winner QF 1 vs Winner QF 3"], ["SF 2", "Winner QF 2 vs Winner QF 4"]];
+
+const rules = [
+  { icon: Swords, title: "Match format", text: "Best of three sets, first to win two sets wins. Teams change sides after each set. Matches run on continuous time; no extra playing time is granted." },
+  { icon: Users, title: "Teams", text: "Exactly two registered players per team, fixed for the whole tournament. No substitutions or replacements. If a player is injured the team concedes the match." },
+  { icon: Clock, title: "Punctuality", text: "Report to your court at least 3 minutes before match time. Arriving more than 3 minutes late may result in a walkover." },
+  { icon: Feather, title: "Shuttlecocks", text: "Official shuttle: Victor Gold Champion (Speed 77). Up to 2 per group match and 3 per knockout match. Only organizer-provided or approved shuttles may be used." },
+  { icon: ShieldCheck, title: "BWF laws & conduct", text: "BWF Laws of Badminton apply. A shuttle touching the ceiling is a point to the opponent (also on serve). Non-marking indoor shoes are mandatory. The referee's decision is final." },
+  { icon: Medal, title: "Discipline", text: "First offence: verbal warning. Second: point deduction. Third: disqualification. Abusive, aggressive or unsportsmanlike conduct may lead to immediate disqualification." },
+];
 
 export default function App() {
-  // November 29, 2025 10:00 AM Frankfurt time (CET is UTC+1)
-  const tournamentDate = new Date("2025-11-29T10:00:00+01:00");
-  const [isRulesModalOpen, setIsRulesModalOpen] = useState(false);
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 relative overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="fixed inset-0 pointer-events-none opacity-5">
-        <div className="absolute top-20 left-10 w-64 h-64 border-8 border-emerald-600 rounded-full"></div>
-        <div className="absolute top-40 right-20 w-96 h-96 border-8 border-teal-600 rounded-full"></div>
-        <div className="absolute bottom-20 left-1/3 w-80 h-80 border-8 border-cyan-600 rounded-full"></div>
-        
-        {/* Net pattern */}
-        <svg className="absolute top-0 left-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="net" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-              <line x1="0" y1="0" x2="40" y2="0" stroke="currentColor" strokeWidth="1" className="text-emerald-600"/>
-              <line x1="0" y1="0" x2="0" y2="40" stroke="currentColor" strokeWidth="1" className="text-emerald-600"/>
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#net)" />
-        </svg>
-      </div>
-
-      {/* Shuttlecock decorations */}
-      <div className="fixed top-32 right-10 opacity-10 pointer-events-none">
-        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="8" fill="#059669"/>
-          <path d="M60 60 L60 20 L45 30 L60 60" fill="#10b981" opacity="0.7"/>
-          <path d="M60 60 L60 20 L75 30 L60 60" fill="#10b981" opacity="0.7"/>
-          <path d="M60 60 L45 30 L52 15 L60 60" fill="#34d399" opacity="0.6"/>
-          <path d="M60 60 L75 30 L68 15 L60 60" fill="#34d399" opacity="0.6"/>
-          <path d="M60 60 L52 15 L60 10 L60 60" fill="#6ee7b7" opacity="0.5"/>
-          <path d="M60 60 L68 15 L60 10 L60 60" fill="#6ee7b7" opacity="0.5"/>
-        </svg>
-      </div>
-
-      <div className="fixed bottom-20 left-10 opacity-10 pointer-events-none transform rotate-45">
-        <svg width="100" height="100" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="8" fill="#0891b2"/>
-          <path d="M60 60 L60 20 L45 30 L60 60" fill="#06b6d4" opacity="0.7"/>
-          <path d="M60 60 L60 20 L75 30 L60 60" fill="#06b6d4" opacity="0.7"/>
-          <path d="M60 60 L45 30 L52 15 L60 60" fill="#22d3ee" opacity="0.6"/>
-          <path d="M60 60 L75 30 L68 15 L60 60" fill="#22d3ee" opacity="0.6"/>
-        </svg>
-      </div>
-
-      <div className="fixed top-1/2 right-1/4 opacity-10 pointer-events-none transform -rotate-12">
-        <svg width="80" height="80" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="8" fill="#f59e0b"/>
-          <path d="M60 60 L60 20 L45 30 L60 60" fill="#fbbf24" opacity="0.7"/>
-          <path d="M60 60 L60 20 L75 30 L60 60" fill="#fbbf24" opacity="0.7"/>
-          <path d="M60 60 L45 30 L52 15 L60 60" fill="#fcd34d" opacity="0.6"/>
-          <path d="M60 60 L75 30 L68 15 L60 60" fill="#fcd34d" opacity="0.6"/>
-        </svg>
-      </div>
-
-      {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white py-12 px-6 shadow-2xl relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-64 h-64 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+    <>
+      <nav className="nav">
+        <a href="#top" className="brand">🏸 Am Main <b>2026</b></a>
+        <div className="nav-links">
+          <a href="#format">Format</a>
+          <a href="#bracket">Bracket</a>
+          <a href="#rules">Rules</a>
+          <a href="#teams">Teams</a>
         </div>
-        
-        {/* Badminton rackets decoration */}
-        <div className="absolute top-4 left-4 opacity-20">
-          <svg width="60" height="80" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="30" cy="20" rx="18" ry="22" stroke="white" strokeWidth="3" fill="none"/>
-            <line x1="30" y1="42" x2="30" y2="75" stroke="white" strokeWidth="3"/>
-            <circle cx="30" cy="20" r="15" stroke="white" strokeWidth="1" fill="none" opacity="0.5"/>
-            <line x1="15" y1="20" x2="45" y2="20" stroke="white" strokeWidth="1" opacity="0.5"/>
-            <line x1="30" y1="5" x2="30" y2="35" stroke="white" strokeWidth="1" opacity="0.5"/>
-          </svg>
-        </div>
-        
-        <div className="absolute top-4 right-4 opacity-20 transform scale-x-[-1]">
-          <svg width="60" height="80" viewBox="0 0 60 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <ellipse cx="30" cy="20" rx="18" ry="22" stroke="white" strokeWidth="3" fill="none"/>
-            <line x1="30" y1="42" x2="30" y2="75" stroke="white" strokeWidth="3"/>
-            <circle cx="30" cy="20" r="15" stroke="white" strokeWidth="1" fill="none" opacity="0.5"/>
-            <line x1="15" y1="20" x2="45" y2="20" stroke="white" strokeWidth="1" opacity="0.5"/>
-            <line x1="30" y1="5" x2="30" y2="35" stroke="white" strokeWidth="1" opacity="0.5"/>
-          </svg>
-        </div>
+      </nav>
 
-        <div className="max-w-6xl mx-auto relative z-10">
-          <div className="text-center mb-3 text-emerald-100 tracking-wide uppercase text-sm">
-            SV Tigers Am Main presents
+      <header className="hero" id="top">
+        <div className="orb o1" /><div className="orb o2" />
+        <p className="eyebrow">SV Tigers Am Main presents</p>
+        <h1>Am Main <span>Badminton</span> Tournament <em>2026</em> <small className="season">Season 2</small></h1>
+        <div className="meta">
+          <span><Calendar size={18} /> Sunday, 6 December 2026</span>
+          <a href={MAP} target="_blank" rel="noreferrer"><MapPin size={18} /> Marie-Curie-Schule, Riedberg, 60438 Frankfurt</a>
+        </div>
+        <img className="banner" src="/banner.svg" alt="Am Main Badminton Tournament 2026 banner" />
+        <Countdown target={tournamentDate} />
+        <div className="cta">
+          <a className="btn primary" href={RULEBOOK} target="_blank" rel="noreferrer"><FileText size={18} /> Official Rulebook</a>
+          <a className="btn ghost" href="#teams">Meet the teams</a>
+        </div>
+      </header>
+
+      <main>
+        <section className="section">
+          <div className="perks">
+            {perks.map(({ icon: I, title, text }) => (
+              <div className="perk" key={title}>
+                <I size={26} />
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
           </div>
-          <h1 className="text-center mb-6 text-5xl md:text-6xl lg:text-7xl">
-            Am Main Badminton Tournament 2025
-          </h1>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-6 text-center md:text-left">
-            <div className="flex items-center gap-2">
-              <Calendar className="w-5 h-5" />
-              <span>Saturday, 29th November 2025</span>
+        </section>
+
+        <section className="section" id="format">
+          <h2>Match <span>Format</span></h2>
+          <p className="lead">All matches are best of three sets. Group stage sets run 10 minutes to 15 points; knockout sets run 15 minutes to 21 points.</p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Stage</th><th>Set duration</th><th>Target score</th><th>Shuttles (max)</th></tr></thead>
+              <tbody>
+                {stages.map((s) => (
+                  <tr key={s.stage}><td>{s.stage}</td><td>{s.set}</td><td>{s.pts}</td><td>{s.shuttles}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="cards two">
+            <div className="card">
+              <h3>Group stage scoring</h3>
+              <p>First to 15. At 15–15 win by 2, max 21. At 20–20 the next point wins (golden point).</p>
             </div>
-            <div className="hidden md:block w-1 h-6 bg-white/30"></div>
-            <div className="flex items-center gap-2">
-              <MapPin className="w-5 h-5" />
-              <span>Liesel-Oestreicher-Schule, Boskoopstraße 6, Frankfurt</span>
+            <div className="card">
+              <h3>Knockout scoring</h3>
+              <p>First to 21. At 20–20 win by 2, max 30. At 29–29 the next point wins (golden point).</p>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      {/* Countdown */}
-      <div className="max-w-6xl mx-auto px-6 -mt-8 relative z-10">
-        <CountdownTimer targetDate={tournamentDate} />
-      </div>
+        <section className="section" id="bracket">
+          <h2>Groups & <span>Knockouts</span></h2>
+          <p className="lead">20 teams, drawn by lottery into 4 groups of 5. Everyone plays four round-robin matches; the top two per group reach the quarter-finals. Ties: total match wins, then head-to-head.</p>
+          <div className="groups">
+            {Object.entries(groups).map(([g, list], i) => (
+              <div className="group" key={g}>
+                <header><b>Group {g}</b><small>Court {i + 1}</small></header>
+                <ul>
+                  {list.map((n) => (
+                    <li key={n}><strong>{n}</strong><span>{cityOf(n)}</span></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="cards three">
+            <div className="card"><h3>Quarter-Finals</h3>{quarters.map(([a, b]) => <p key={a}><b>{a}</b> {b}</p>)}</div>
+            <div className="card"><h3>Semi-Finals</h3>{semis.map(([a, b]) => <p key={a}><b>{a}</b> {b}</p>)}<p className="muted">Losers play the third-place playoff.</p></div>
+            <div className="card gold"><h3><Trophy size={20} /> The Final</h3><p>The two semi-final winners fight for the Am Main Badminton Tournament 2026 title.</p></div>
+          </div>
+        </section>
 
-      {/* Main Content */}
-      <div className="max-w-6xl mx-auto px-6 py-12 space-y-12 relative z-10">
-        <TournamentStructure onViewRules={() => setIsRulesModalOpen(true)} />
-        <MatchSchedule />
-        <CourtAllocation />
-        <TeamsShowcase />
-      </div>
+        <section className="section" id="rules">
+          <h2>Rules & <span>Regulations</span></h2>
+          <div className="cards three">
+            {rules.map(({ icon: I, title, text }) => (
+              <div className="card" key={title}><I size={24} className="ic" /><h3>{title}</h3><p>{text}</p></div>
+            ))}
+          </div>
+          <div className="download">
+            <div><h3>Read the full rulebook</h3><p>Participation means accepting all rules, including media consent for photos and videos.</p></div>
+            <a className="btn primary" href={RULEBOOK} download><Download size={18} /> Download PDF</a>
+          </div>
+        </section>
 
-      {/* Footer */}
-      <footer className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white py-8 px-6 mt-16 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="footerNet" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="0" x2="30" y2="0" stroke="white" strokeWidth="1"/>
-                <line x1="0" y1="0" x2="0" y2="30" stroke="white" strokeWidth="1"/>
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#footerNet)" />
-          </svg>
-        </div>
-        <div className="max-w-6xl mx-auto text-center relative z-10">
-          <p>Am Main Badminton Tournament 2025 • Follow us on Facebook</p>
-        </div>
+        <section className="section" id="teams">
+          <h2>Participating <span>Teams</span></h2>
+          <Teams />
+        </section>
+
+        <section className="section venue">
+          <h2>The <span>Venue</span></h2>
+          <p className="lead">Marie-Curie-Schule, Graf-von-Stauffenberg-Allee 55, 60438 Frankfurt-Nord-West, Germany</p>
+          <a className="btn ghost" href={MAP} target="_blank" rel="noreferrer"><MapPin size={18} /> Open in Maps</a>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <p className="slogan">Play hard. Play fair. Respect the game.</p>
+        <p>Am Main Badminton Tournament 2026 · SV Tigers Am Main · Tournament Organizing Committee</p>
       </footer>
-
-      {/* Rules Modal */}
-      <RulesModal isOpen={isRulesModalOpen} onClose={() => setIsRulesModalOpen(false)} />
-    </div>
+    </>
   );
 }
