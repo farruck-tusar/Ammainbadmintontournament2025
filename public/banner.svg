@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" font-family="Outfit,Arial Black,Helvetica,sans-serif">
+<defs>
+<radialGradient id="bg" cx="50%" cy="0" r="90%"><stop offset="0" stop-color="#14573a"/><stop offset="1" stop-color="#050b09"/></radialGradient>
+<linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#22e07a"/><stop offset="1" stop-color="#c6ff3d"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#ffc83d"/><stop offset="1" stop-color="#ff9d2e"/></linearGradient>
+<pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+<filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="70"/></filter>
+<g id="shuttle"><path d="M0 0L-34-120L34-120Z" fill="#fff" fill-opacity=".9"/><path d="M-34-120L-22-0M0-120V0M34-120L22 0" stroke="#bfe9d2" stroke-width="3"/><path d="M-34-120H34" stroke="#22e07a" stroke-width="6"/><circle r="22" cy="10" fill="#ffc83d"/></g>
+</defs>
+<rect width="1600" height="600" fill="url(#bg)"/><rect width="1600" height="600" fill="url(#grid)"/>
+<circle cx="150" cy="80" r="220" fill="#22e07a" opacity=".4" filter="url(#b)"/>
+<circle cx="1500" cy="560" r="240" fill="#ffc83d" opacity=".28" filter="url(#b)"/>
+<g stroke="#fff" stroke-opacity=".18" stroke-width="4" fill="none"><rect x="40" y="40" width="1520" height="520" rx="30"/><path d="M800 40V560M40 300H1560" stroke-opacity=".07"/></g>
+<use href="#shuttle" transform="translate(1390 250) rotate(35) scale(1.9)"/>
+<use href="#shuttle" transform="translate(1180 140) rotate(-20) scale(.9)" opacity=".5"/>
+<g transform="translate(1330 440) rotate(-40)" stroke="#c6ff3d" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"><ellipse rx="52" ry="68"/><path d="M0 68V190" stroke-width="14"/><path d="M-40-30H40M-48 0H48M-40 30H40M-20-60V60M20-60V60" stroke-width="2.5" stroke-opacity=".6"/></g>
+<rect x="90" y="85" width="440" height="44" rx="22" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".2"/>
+<text x="310" y="115" text-anchor="middle" fill="#c6ff3d" font-size="20" letter-spacing="4" font-weight="700">SV TIGERS AM MAIN PRESENTS</text>
+<rect x="560" y="85" width="190" height="44" rx="22" fill="url(#gold)"/>
+<text x="655" y="115" text-anchor="middle" fill="#2a1a00" font-size="22" letter-spacing="3" font-weight="900">SEASON 2</text>
+<text x="90" y="235" fill="#fff" font-size="100" font-weight="900">AM MAIN</text>
+<text x="90" y="335" fill="url(#gr)" font-size="100" font-weight="900">BADMINTON</text>
+<text x="90" y="425" fill="#fff" font-size="64" font-weight="800" letter-spacing="3">TOURNAMENT <tspan fill="url(#gold)" font-size="86">2026</tspan></text>
+<text x="90" y="490" fill="#e8f1ed" font-size="26" font-family="Inter,Arial,sans-serif">📅 Sunday, 6 December 2026   ·   📍 Marie-Curie-Schule, Riedberg, Frankfurt</text>
+<text x="90" y="530" fill="#9bb0a8" font-size="21" font-family="Inter,Arial,sans-serif">🍱 Lunch for all   🏸 Goose feather shuttles   🎁 Gift vouchers   🏆 Trophies &amp; medals</text>
+</svg>
