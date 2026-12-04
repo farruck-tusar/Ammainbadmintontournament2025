@@ -25,8 +25,8 @@ const raw: [string, string, string, string][] = [
   ["Duisburg", "NRW Strikers", "Humayun Kabir", "Thufayel Ahmed"],
   ["Giessen", "Giessen Strikers", "Md Shajedur Hossain", "Pretom Kumar Saha"],
   ["Mannheim", "T&F Smashers", "Tareq Haque", "Fayme Shahriar"],
-  ["Frankfurt am Main", "Frankfurt Bengal Smashers", "Rukan Uddin Md Faisal", "A F M Farid Hossain"],
-  ["Frankfurt am Main", "Frankfurt Badminton Legends", "Mohammad Easa Molla", "Md Mehedi Hasan"],
+  ["Frankfurt am Main", "Bengal Smashers", "Rukan Uddin Md Faisal", "A F M Farid Hossain"],
+  ["Frankfurt am Main", "Badminton Legends", "Mohammad Easa Molla", "Md Mehedi Hasan"],
   ["Hamburg", "Eagles", "Abidur Rahman Komol", "Shahriar Hossain Siam"],
   ["Frankfurt am Main", "MBSTU Smashers", "Md Rizwanul Islam", "Md Hasan Ali"],
 ];

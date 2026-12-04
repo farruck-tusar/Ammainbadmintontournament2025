@@ -33,9 +33,9 @@ const stages = [
 ];
 
 const groups: Record<string, string[]> = {
-  A: ["SmashX", "Frankfurt Bengal Smashers", "Shuttle Renegades", "NRW Strikers", "MBSTU Smashers"],
+  A: ["SmashX", "Bengal Smashers", "Shuttle Renegades", "NRW Strikers", "MBSTU Smashers"],
   B: ["Eagles", "Smash Titans", "Shadow Strikers", "BD Sportings Darmstadt", "BD Tigers"],
-  C: ["Frankfurt Badminton Legends", "Giessen Strikers", "Team Karlsruhe", "T&F Smashers", "Shuttel Rokers"],
+  C: ["Badminton Legends", "Giessen Strikers", "Team Karlsruhe", "T&F Smashers", "Shuttel Rokers"],
   D: ["Team Injured", "OneMi", "Vikings am Main", "Northern Shuttler", "Blitz"],
 };
 const cityOf = (n: string) => teams.find((t) => t.name === n)?.city ?? "";
