@@ -6,6 +6,12 @@ import { Countdown } from "./components/Countdown";
 import { Teams } from "./components/Teams";
 import { teams } from "./data/teams";
 
+// Drop fixture.png (or .jpg/.webp) into src/assets/ to show the official fixture.
+const fixtureImgs = import.meta.glob("./assets/fixture.{png,jpg,jpeg,webp}", {
+  eager: true, query: "?url", import: "default",
+}) as Record<string, string>;
+const FIXTURE = Object.values(fixtureImgs)[0];
+
 // Sunday, 6 December 2026 (CET = UTC+1). Start time not announced; 09:00 placeholder.
 const tournamentDate = new Date("2026-12-06T09:00:00+01:00");
 const RULEBOOK = "/rulebook/rulebook.pdf";
@@ -55,6 +61,7 @@ export default function App() {
         <div className="nav-links">
           <a href="#format">Format</a>
           <a href="#bracket">Bracket</a>
+          <a href="#fixture">Fixture</a>
           <a href="#rules">Rules</a>
           <a href="#teams">Teams</a>
         </div>
@@ -72,6 +79,7 @@ export default function App() {
         <Countdown target={tournamentDate} />
         <div className="cta">
           <a className="btn primary" href={RULEBOOK} target="_blank" rel="noreferrer"><FileText size={18} /> Official Rulebook</a>
+          <a className="btn ghost" href="#fixture">Official Fixture</a>
           <a className="btn ghost" href="#teams">Meet the teams</a>
         </div>
       </header>
@@ -134,6 +142,20 @@ export default function App() {
             <div className="card"><h3>Semi-Finals</h3>{semis.map(([a, b]) => <p key={a}><b>{a}</b> {b}</p>)}<p className="muted">Losers play the third-place playoff.</p></div>
             <div className="card gold"><h3><Trophy size={20} /> The Final</h3><p>The two semi-final winners fight for the Am Main Badminton Tournament 2026 title.</p></div>
           </div>
+        </section>
+
+        <section className="section" id="fixture">
+          <h2>Official <span>Fixture</span></h2>
+          {FIXTURE ? (
+            <>
+              <p className="lead">Tap the fixture to open it full size.</p>
+              <a href={FIXTURE} target="_blank" rel="noreferrer">
+                <img className="fixture" src={FIXTURE} alt="Official tournament fixture" loading="lazy" />
+              </a>
+            </>
+          ) : (
+            <p className="lead">The official fixture will be published here soon.</p>
+          )}
         </section>
 
         <section className="section" id="rules">

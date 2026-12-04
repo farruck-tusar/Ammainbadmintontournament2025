@@ -1,20 +1,30 @@
 import { MapPin } from "lucide-react";
 import { teams } from "../data/teams";
 
-const images = import.meta.glob("../assets/teams/*.{jpg,jpeg,png,webp}", {
+// Photos live in src/assets/teams/<Team Name> - <City>/collage.png
+const images = import.meta.glob("../assets/teams/*/collage.{png,jpg,jpeg,webp}", {
   eager: true,
   query: "?url",
   import: "default",
 }) as Record<string, string>;
 
-const find = (file: string) =>
-  Object.entries(images).find(([p]) => p.endsWith("/" + file))?.[1];
+const norm = (n: string) =>
+  n.toLowerCase().replace(/strickers/g, "strikers").replace(/rockers/g, "rokers").replace(/shuttle/g, "shuttel")
+    .replace(/[^a-z0-9]/g, "");
+
+const byTeam = new Map(
+  Object.entries(images).map(([path, url]) => {
+    const folder = path.split("/").slice(-2)[0];
+    return [norm(folder.split(" - ")[0]), url] as const;
+  }),
+);
+const find = (name: string) => byTeam.get(norm(name));
 
 export function Teams() {
   return (
     <div className="team-grid">
       {teams.map((t) => {
-        const src = find(t.image);
+        const src = find(t.name);
         return (
           <article className="team-card" key={t.image}>
             <div className="team-photo">

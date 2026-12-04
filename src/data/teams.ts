@@ -15,7 +15,7 @@ const raw: [string, string, string, string][] = [
   ["Darmstadt", "BD Sportings Darmstadt", "Abir", "Saidur"],
   ["Giessen", "OneMi", "Shipon Ahamed", "Shovon Malakar"],
   ["Mannheim", "BD Tigers", "Niaz Habib", "Abdur Rahman"],
-  ["Ludwigshafen", "Team Injured", "Foysal Karim", "Al Mamun"],
+  ["Ludwigshafen", "Team Injured", "Foysal Karim", "Subrata Kirtonia"],
   ["Berlin & Hamburg", "Northern Shuttler", "Alif Khan", "Badhan"],
   ["Frankfurt am Main", "Shadow Strikers", "Nayeem", "Sandip Sarker"],
   ["Karlsruhe", "Team Karlsruhe", "Shaiful Islam", "Ishtiak Ahmed"],
